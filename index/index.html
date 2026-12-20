@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatPulse Daily — Cybersecurity News & Threat Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060A13',
+              900: '#0B1120',
+              850: '#0F172A',
+              800: '#162036',
+              700: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+
+    /* Hide scrollbar on horizontal nav pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ticker marquee animation */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 34s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* Modal transition */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    /* Pulse indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .pulse-dot {
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Breaking Alert Ticker Banner -->
+  <div id="alert-ticker" class="bg-rose-700 text-white text-xs font-medium border-b border-rose-800 relative z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-3 h-8 overflow-hidden">
+      <div class="flex items-center gap-1.5 shrink-0 font-mono font-bold tracking-wider text-[10px] uppercase text-rose-100">
+        <span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
+        <span>ALERT</span>
+      </div>
+      <div class="overflow-hidden flex-1 relative">
+        <div class="animate-ticker gap-10 whitespace-nowrap">
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">CRITICAL:</span>
+            CVE-2026-4812 Active Exploitation targeting Enterprise Edge Gateways (CVSS 9.8) — Patch Immediately.
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">ZERO-DAY:</span>
+            CISA adds CVE-2026-4409 (CloudStack API Auth Bypass) to KEV catalog; federal deadline Dec 26, 2026.
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">RANSOMWARE:</span>
+            ShadowLock v4.2 observed deploying BYOVD kernel killers against healthcare networks across North America &amp; EU.
+          </span>
+          <!-- Duplicate for seamless loop -->
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">CRITICAL:</span>
+            CVE-2026-4812 Active Exploitation targeting Enterprise Edge Gateways (CVSS 9.8) — Patch Immediately.
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">ZERO-DAY:</span>
+            CISA adds CVE-2026-4409 (CloudStack API Auth Bypass) to KEV catalog; federal deadline Dec 26, 2026.
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="font-mono font-semibold text-rose-200">RANSOMWARE:</span>
+            ShadowLock v4.2 observed deploying BYOVD kernel killers against healthcare networks across North America &amp; EU.
+          </span>
+        </div>
+      </div>
+      <button id="dismiss-ticker" type="button" aria-label="Dismiss alert ticker" class="shrink-0 p-1 hover:bg-rose-600 transition-colors rounded">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4 h-14">
+        <!-- Brand Logo -->
+        <a href="#" id="brand-logo" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-7 h-7 rounded bg-slate-900 dark:bg-cyan-500 flex items-center justify-center">
+            <svg class="w-4 h-4 text-white dark:text-navy-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.5v5c0 4.97-3.21 9.35-7.5 10.5-4.29-1.15-7.5-5.53-7.5-10.5v-5L12 3z" />
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+              ThreatPulse
+            </span>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-500 dark:text-slate-400 border-l border-slate-300 dark:border-slate-700 pl-2">
+              DAILY INTEL WIRE
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Search -->
+        <div class="hidden md:flex flex-1 max-w-sm mx-4">
+          <div class="relative w-full">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Filter by CVE, actor, source..."
+              class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded bg-slate-100 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500 focus:outline-none focus:border-blue-600 dark:focus:border-cyan-500 transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Saved Briefs Button -->
+          <button
+            id="saved-filter-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors"
+            title="View bookmarked threat briefs"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span class="hidden sm:inline">Saved</span>
+            <span id="saved-count" class="font-mono text-[11px] text-blue-600 dark:text-cyan-400">0</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark/light mode"
+            class="p-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.36-6.36l-.7.7M6.34 17.66l-.7.7m12.72 0l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 100 10 5 5 0 000-10z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden pb-2.5">
+        <div class="relative w-full">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search-input-mobile"
+            type="text"
+            placeholder="Filter by CVE, actor, source..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs rounded bg-slate-100 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-600"
+          />
+        </div>
+      </div>
+
+      <!-- Category Navigation Links (Classic Underlined Tabs) -->
+      <nav id="category-nav" class="flex items-center gap-5 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80" aria-label="Threat categories">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Active Filter Status Bar -->
+    <div id="filter-status" class="hidden mb-5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-navy-800/80 border border-blue-200 dark:border-slate-700 text-sm">
+      <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+        <span class="font-semibold" id="filter-status-text">Showing filtered results</span>
+      </div>
+      <button id="clear-filters-btn" type="button" class="text-xs font-semibold text-blue-600 dark:text-cyan-400 hover:underline">
+        Clear all filters
+      </button>
+    </div>
+
+    <!-- Hero / Featured Threat Section -->
+    <section id="hero-section" class="mb-8">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Main 2-Column Feed Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left / Main Column: Daily Threat Intelligence Feed -->
+      <section class="lg:col-span-8">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <h2 id="feed-heading" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Latest Threat Briefs
+            </h2>
+            <span id="article-count-badge" class="px-2 py-0.5 text-xs font-mono font-semibold rounded-full bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300">
+              0
+            </span>
+          </div>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+            Updated: Dec 19, 2026 • 10:25 IST
+          </span>
+        </div>
+
+        <!-- Article Feed Container -->
+        <div id="articles-feed" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-14 px-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900/50">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-navy-800 flex items-center justify-center text-slate-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">No matching threat briefs</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try adjusting your search query, category filter, or bookmark selection.</p>
+          <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-[120px]">
+
+        <!-- Trending Threats / Most Read -->
+        <div class="rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-4">
+          <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+              Most Read (24h)
+            </h3>
+            <span class="text-[10px] font-mono text-slate-400">TOP 5</span>
+          </div>
+          <ol id="trending-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </ol>
+        </div>
+
+        <!-- Active CVE Watch Mini-Widget -->
+        <div class="rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-4">
+          <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+              Active CVE Watch
+            </h3>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 font-bold">KEV</span>
+          </div>
+          <div id="cve-watch-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Daily Threat Brief Newsletter Box (Flat Editorial Style) -->
+        <div class="rounded-md bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-1.5">
+            Daily Briefing Email
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+            One plain-text digest at 06:00 UTC with new CISA KEV entries, active exploits, and links to original reporting. No spam.
+          </p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="analyst@domain.com"
+              class="flex-1 min-w-0 px-3 py-1.5 rounded text-xs bg-white dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-cyan-500"
+            />
+            <button
+              type="submit"
+              class="shrink-0 px-3.5 py-1.5 rounded text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 dark:bg-cyan-500 dark:text-navy-950 dark:hover:bg-cyan-400 transition-colors"
+            >
+              Join
+            </button>
+          </form>
+          <div id="newsletter-success" class="hidden mt-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            Subscribed. First digest arrives tomorrow at 06:00 UTC.
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-4">
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        <span class="font-bold text-slate-800 dark:text-slate-200">Copyright &amp; Attribution Notice:</span>
+        ThreatPulse Daily is an independent threat intelligence news aggregator. We display headlines, brief 1–2 sentence editorial excerpts, and direct links back to original publishers including
+        <a href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">BleepingComputer</a>,
+        <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">The Hacker News</a>,
+        <a href="https://krebsonsecurity.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">Krebs on Security</a>,
+        <a href="https://www.darkreading.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">Dark Reading</a>, and
+        <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">SANS ISC</a>.
+        All article copyrights belong to their respective publishers. Vulnerability advisories and CVE/KEV records are sourced from public-domain
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-cyan-400 hover:underline font-medium">CISA</a> / NVD feeds.
+        Indicators of Compromise (IOCs) are factual threat telemetry shared for defensive purposes.
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-700 dark:text-slate-200">ThreatPulse Daily</span>
+          <span>•</span>
+          <span>Independent Threat Intelligence Aggregator (2026)</span>
+        </div>
+        <div class="flex items-center gap-4 font-mono">
+          <span>TLP:CLEAR</span>
+          <span>v2.7.0</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal (Copyright-Compliant Summary + Outbound Publisher Link) -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative min-h-full flex items-center justify-center p-3 sm:p-6">
+      <div class="modal-enter relative w-full max-w-4xl bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+        <!-- Modal Top Bar -->
+        <div class="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-6 py-3.5 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modal-severity" class="shrink-0"></span>
+            <span id="modal-category" class="shrink-0"></span>
+            <span id="modal-cve" class="hidden sm:inline-block font-mono text-xs text-slate-500 dark:text-slate-400 truncate"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="modal-bookmark-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors">
+              <!-- Populated by JS -->
+            </button>
+            <button id="modal-close-btn" type="button" aria-label="Close reader" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
+          <div>
+            <h2 id="modal-title" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-3"></h2>
+            <!-- Publisher Attribution Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2 text-slate-600 dark:text-slate-300">
+                <span id="modal-source-badge"></span>
+                <span class="text-slate-400">•</span>
+                <span id="modal-timestamp" class="font-mono text-xs"></span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Summary Only • Full story at source</span>
+            </div>
+          </div>
+
+          <!-- Full Banner Graphic -->
+          <div id="modal-banner" class="w-full h-40 sm:h-48 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800"></div>
+
+          <!-- Brief Editorial Excerpt / Summary (Copyright-Safe) -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brief Summary</h3>
+            <p id="modal-excerpt" class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+
+            <!-- Prominent Outbound Publisher Link -->
+            <div class="p-4 sm:p-5 rounded-xl bg-blue-50/80 dark:bg-navy-800/90 border border-blue-200 dark:border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-slate-900 dark:text-white mb-0.5">Read the complete reporting at the original source</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">To respect publisher copyright, full article text is not republished here.</div>
+              </div>
+              <a
+                id="modal-read-original-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-navy-950 transition-colors shadow-sm"
+              >
+                <span id="modal-read-original-text">Read Full Story</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Affected Products & Tags -->
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              Affected Products &amp; Tags
+            </h3>
+            <ul id="modal-affected" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300"></ul>
+          </div>
+
+          <!-- Public-Domain CVE & Factual IOCs Table -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="px-4 py-3 bg-slate-100 dark:bg-navy-800 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                  <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Indicators of Compromise (IOCs) &amp; CVE Telemetry
+                </h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Factual network indicators &amp; public-domain CISA/NVD CVE data for defensive use.</p>
+              </div>
+              <button id="copy-all-iocs" type="button" class="text-xs font-semibold text-blue-600 dark:text-cyan-400 hover:underline">
+                Copy All
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-navy-850 text-slate-500 dark:text-slate-400 uppercase font-mono">
+                  <tr>
+                    <th class="px-4 py-2.5">Type</th>
+                    <th class="px-4 py-2.5">Indicator Value</th>
+                    <th class="px-4 py-2.5">Context</th>
+                    <th class="px-4 py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="modal-iocs" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Reference Mitigation Guidance -->
+          <div class="p-4 sm:p-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              Key Defensive Takeaways
+            </h3>
+            <ol id="modal-mitigations" class="space-y-2 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 list-decimal list-inside"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-500 text-white dark:text-navy-950 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // Categories for navigation
+    const CATEGORIES = [
+      'All',
+      'Vulnerabilities',
+      'Ransomware',
+      'Zero-Day',
+      'Malware',
+      'Data Breaches',
+      'Threat Actors'
+    ];
+
+    // Active CVE Watch data
+    const ACTIVE_CVES = [
+      { id: 'CVE-2026-4812', product: 'NetVault Edge Gateway', cvss: 9.8, status: 'Active Exploit', color: 'rose' },
+      { id: 'CVE-2026-4409', product: 'CloudStack Control API', cvss: 9.1, status: 'Patch Available', color: 'rose' },
+      { id: 'CVE-2026-3991', product: 'OpenMail Relay Server', cvss: 8.6, status: 'Mitigation Only', color: 'amber' },
+      { id: 'CVE-2026-3814', product: 'HyperSync Backup Agent', cvss: 7.5, status: 'Patch Available', color: 'amber' },
+      { id: 'CVE-2026-3502', product: 'KubeIngress Controller', cvss: 6.8, status: 'Under Analysis', color: 'blue' }
+    ];
+
+    // Realistic 2026 Threat Intelligence Aggregator Data (Headlines + Short Excerpts + Real Publisher Links)
+    const ARTICLES = [
+      {
+        id: 'art-1',
+        featured: true,
+        trendingRank: 1,
+        title: 'Critical Zero-Day CVE-2026-4812 Under Active Exploitation Across Enterprise Edge Gateways',
+        category: 'Zero-Day',
+        severity: 'Critical',
+        cve: 'CVE-2026-4812',
+        sourceName: 'BleepingComputer',
+        sourceUrl: 'https://www.bleepingcomputer.com/',
+        excerpt: 'A pre-authentication command injection flaw in NetVault Edge Gateways is being actively chained to deploy reverse shells and persist on unpatched appliances.',
+        timestamp: 'Dec 19, 2026 • 09:40 IST',
+        gradient: 'from-rose-600 via-red-700 to-navy-900',
+        svgIcon: 'shield-alert',
+        affected: [
+          'NetVault Edge OS v11.2.x < 11.2.8',
+          'NetVault Edge OS v12.0.x < 12.0.4',
+          'NetVault Virtual Appliance v6.x < 6.4.2',
+          'NetVault Cloud Connector < 2.9.1'
+        ],
+        iocs: [
+          { type: 'IPv4', value: '185.220.101.47', context: 'Primary C2 beacon server' },
+          { type: 'IPv4', value: '91.215.85.112', context: 'Mass scanner & payload host' },
+          { type: 'SHA-256', value: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', context: 'Memory-resident shell dropper' },
+          { type: 'Path', value: '/var/tmp/.nv_diag_sync', context: 'Persistence daemon artifact' }
+        ],
+        mitigations: [
+          'Immediately upgrade all NetVault Edge Gateways to v11.2.8, v12.0.4, or later.',
+          'Disable the external SSL VPN diagnostic API endpoint via ACLs if immediate patching is delayed.',
+          'Rotate all local VPN, LDAP bind, and API tokens and block listed C2 IPs.'
+        ]
+      },
+      {
+        id: 'art-2',
+        trendingRank: 2,
+        title: 'ShadowLock v4.2 Ransomware Deploys Signed Kernel Killers to Disable Modern EDRs',
+        category: 'Ransomware',
+        severity: 'Critical',
+        cve: 'BYOVD',
+        sourceName: 'The Hacker News',
+        sourceUrl: 'https://thehackernews.com/',
+        excerpt: 'The latest Rust-based variant of ShadowLock abuses a validly signed hardware monitoring driver to blind endpoint detection agents prior to VMware ESXi encryption.',
+        timestamp: 'Dec 19, 2026 • 08:15 IST',
+        gradient: 'from-purple-600 via-fuchsia-700 to-navy-900',
+        svgIcon: 'lock',
+        affected: [
+          'Windows Server 2019 / 2022 / 2025',
+          'VMware ESXi 7.0 & 8.0 Hypervisors',
+          'Unmanaged endpoints lacking WDAC / HVCI'
+        ],
+        iocs: [
+          { type: 'SHA-256', value: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08', context: 'ShadowLock v4.2 loader (Rust)' },
+          { type: 'Domain', value: 'cdn-metrics-sync[.]xyz', context: 'Exfiltration staging endpoint' },
+          { type: 'File', value: 'hwmon64_drv.sys', context: 'Abused signed kernel driver' }
+        ],
+        mitigations: [
+          'Enable Microsoft Vulnerable Driver Blocklist and Hypervisor-Protected Code Integrity (HVCI).',
+          'Restrict SSH and ESXi shell access to dedicated jump hosts with hardware MFA.',
+          'Verify immutable offline backups and test rapid restoration playbooks.'
+        ]
+      },
+      {
+        id: 'art-3',
+        trendingRank: 3,
+        title: 'CloudStack Control API Auth Bypass (CVE-2026-4409) Added to CISA KEV Catalog',
+        category: 'Vulnerabilities',
+        severity: 'Critical',
+        cve: 'CVE-2026-4409',
+        sourceName: 'CISA',
+        sourceUrl: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
+        excerpt: 'CISA added CVE-2026-4409 to its Known Exploited Vulnerabilities catalog after a JWT signature confusion flaw was exploited to forge tenant administrator tokens.',
+        timestamp: 'Dec 18, 2026 • 22:50 IST',
+        gradient: 'from-blue-600 via-indigo-700 to-navy-900',
+        svgIcon: 'cloud',
+        affected: [
+          'CloudStack Control API 4.18.0 - 4.18.6',
+          'CloudStack Control API 4.19.0 - 4.19.2'
+        ],
+        iocs: [
+          { type: 'IPv4', value: '45.142.212.91', context: 'Automated JWT forgery scanner' },
+          { type: 'User-Agent', value: 'CS-Probe/2.1 (Linux x86_64)', context: 'Observed exploitation header' }
+        ],
+        mitigations: [
+          'Apply the official CloudStack security hotfix (4.18.7 / 4.19.3).',
+          'Rotate API signing keys immediately after patching to invalidate forged tokens.',
+          'Restrict Control API endpoints behind internal VPNs or zero-trust identity proxies.'
+        ]
+      },
+      {
+        id: 'art-4',
+        trendingRank: 4,
+        title: 'APT-Polaris Campaigns Abuse Fake Developer Coding Tests to Deliver Infostealer',
+        category: 'Threat Actors',
+        severity: 'High',
+        cve: 'N/A',
+        sourceName: 'Krebs on Security',
+        sourceUrl: 'https://krebsonsecurity.com/',
+        excerpt: 'State-linked operators impersonate technical recruiters, tricking engineers into cloning malicious npm repositories laced with cross-platform credential stealers.',
+        timestamp: 'Dec 18, 2026 • 19:10 IST',
+        gradient: 'from-amber-500 via-orange-600 to-navy-900',
+        svgIcon: 'users',
+        affected: [
+          'macOS, Windows & Linux developer workstations',
+          'VS Code workspaces with auto-run tasks enabled'
+        ],
+        iocs: [
+          { type: 'Domain', value: 'dev-assess-portal[.]io', context: 'Fake recruiter portal' },
+          { type: 'Package', value: 'eslint-config-fastcheck@1.0.4', context: 'Malicious npm dependency' },
+          { type: 'SHA-256', value: '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae', context: 'Node.js credential harvester' }
+        ],
+        mitigations: [
+          'Run untrusted code and technical assessments strictly inside ephemeral containers or VMs.',
+          'Disable automatic folder tasks in VS Code and audit package.json scripts prior to installation.',
+          'Enforce short-lived SSO credentials and hardware-backed MFA for cloud consoles.'
+        ]
+      },
+      {
+        id: 'art-5',
+        trendingRank: 5,
+        title: 'Global Logistics Giant Confirms Data Breach Exposing 4.8 Million Shipment Records',
+        category: 'Data Breaches',
+        severity: 'High',
+        cve: 'N/A',
+        sourceName: 'Dark Reading',
+        sourceUrl: 'https://www.darkreading.com/',
+        excerpt: 'Attackers leveraged a misconfigured S3 archival bucket and exposed third-party API keys to exfiltrate customer contact details and customs invoice metadata.',
+        timestamp: 'Dec 18, 2026 • 15:30 IST',
+        gradient: 'from-cyan-600 via-teal-700 to-navy-900',
+        svgIcon: 'database',
+        affected: [
+          'Legacy regional shipment archival portal',
+          'Third-party customs integration API'
+        ],
+        iocs: [
+          { type: 'IPv4', value: '104.244.72.115', context: 'High-volume API exfiltration source' },
+          { type: 'Domain', value: 'invoice-verify-portal[.]net', context: 'Follow-on phishing domain' }
+        ],
+        mitigations: [
+          'Warn supply-chain partners to verify banking changes via out-of-band phone calls.',
+          'Rotate exposed integration keys and enforce automated secret scanning in CI/CD pipelines.'
+        ]
+      },
+      {
+        id: 'art-6',
+        title: 'New Go-Based "NightOwl" Malware Targets Exposed Docker Daemons for Stealth Mining',
+        category: 'Malware',
+        severity: 'Medium',
+        cve: 'N/A',
+        sourceName: 'SANS ISC',
+        sourceUrl: 'https://isc.sans.edu/',
+        excerpt: 'NightOwl spreads via unauthenticated Docker API ports (2375), deploying rootless containers that throttle CPU usage to evade cloud billing and anomaly alerts.',
+        timestamp: 'Dec 18, 2026 • 11:05 IST',
+        gradient: 'from-emerald-600 via-green-700 to-navy-900',
+        svgIcon: 'cpu',
+        affected: [
+          'Linux hosts with exposed TCP port 2375/2376',
+          'Misconfigured Kubernetes node pools'
+        ],
+        iocs: [
+          { type: 'IPv4', value: '193.142.146.38', context: 'Docker API scanner' },
+          { type: 'SHA-256', value: '4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce', context: 'NightOwl Go binary' }
+        ],
+        mitigations: [
+          'Block external access to TCP ports 2375 and 2376 via security groups and host firewalls.',
+          'Require TLS mutual authentication for remote Docker management APIs.'
+        ]
+      },
+      {
+        id: 'art-7',
+        title: 'OpenMail Relay Server Deserialization Flaw Allows Remote Code Execution (CVE-2026-3991)',
+        category: 'Vulnerabilities',
+        severity: 'High',
+        cve: 'CVE-2026-3991',
+        sourceName: 'BleepingComputer',
+        sourceUrl: 'https://www.bleepingcomputer.com/',
+        excerpt: 'A critical deserialization bug in OpenMail Relay Server lets unauthenticated attackers execute arbitrary code via crafted SMTP header payloads.',
+        timestamp: 'Dec 18, 2026 • 09:20 IST',
+        gradient: 'from-slate-600 via-slate-700 to-navy-900',
+        svgIcon: 'mail',
+        affected: [
+          'OpenMail Relay Server 5.1.x < 5.1.9',
+          'OpenMail Relay Server 5.2.x < 5.2.4'
+        ],
+        iocs: [
+          { type: 'IPv4', value: '198.51.100.42', context: 'SMTP exploit probe source' }
+        ],
+        mitigations: [
+          'Upgrade OpenMail Relay Server to 5.1.9 or 5.2.4 immediately.',
+          'Restrict inbound SMTP traffic through a hardened mail gateway with strict header filtering.'
+        ]
+      }
+    ];
+
+    // State Management
+    const state = {
+      activeCategory: 'All',
+      searchQuery: '',
+      showSavedOnly: false,
+      bookmarks: JSON.parse(localStorage.getItem('tp_bookmarks') || '[]'),
+      activeArticleId: null
+    };
+
+    // Helper: Severity pill styling (flat editorial style)
+    function getSeverityBadge(severity) {
+      const map = {
+        Critical: 'text-rose-700 dark:text-rose-400 font-bold',
+        High: 'text-amber-700 dark:text-amber-400 font-bold',
+        Medium: 'text-blue-700 dark:text-blue-400 font-semibold'
+      };
+      const cls = map[severity] || map.Medium;
+      return `<span class="font-mono text-[11px] uppercase tracking-wide ${cls}">${severity}</span>`;
+    }
+
+    // Helper: Category badge
+    function getCategoryBadge(category) {
+      return `<span class="font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">${category}</span>`;
+    }
+
+    // Helper: Publisher attribution badge
+    function getSourceBadge(sourceName) {
+      return `<span class="text-xs font-semibold text-blue-700 dark:text-cyan-400">${sourceName}</span>`;
+    }
+
+    // Helper: Inline SVG thumbnail graphics
+    function getGraphicSvg(type) {
+      const icons = {
+        'shield-alert': `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.5v5c0 4.97-3.21 9.35-7.5 10.5-4.29-1.15-7.5-5.53-7.5-10.5v-5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>`,
+        'lock': `<rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/>`,
+        'cloud': `<path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>`,
+        'users': `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>`,
+        'database': `<ellipse cx="12" cy="5" rx="9" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>`,
+        'cpu': `<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3M20 14h3M1 9h3M1 14h3"/>`,
+        'mail': `<path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>`
+      };
+      return icons[type] || icons['shield-alert'];
+    }
+
+    function renderThumbnail(article, sizeClass = 'h-full w-full') {
+      const borderMap = {
+        Critical: 'bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-100',
+        High: 'bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-100',
+        Medium: 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
+      };
+      const tone = borderMap[article.severity] || borderMap.Medium;
+      return `
+        <div class="relative ${sizeClass} ${tone} flex flex-col justify-between p-4 border-b sm:border-b-0 sm:border-r border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-[10px] uppercase tracking-widest opacity-80">${article.category}</div>
+          <div class="my-auto py-2">
+            <div class="font-mono text-sm sm:text-base font-bold tracking-tight leading-snug">
+              ${article.cve && article.cve !== 'N/A' ? article.cve : article.sourceName.toUpperCase()}
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-wider opacity-75 mt-1">${article.severity} Priority</div>
+          </div>
+          <div class="font-mono text-[10px] opacity-70 truncate">${article.sourceName}</div>
+        </div>
+      `;
+    }
+
+    // Toast Notification Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    // Copy to clipboard using execCommand
+    function copyText(text, msg = 'Copied to clipboard') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toggle Bookmark
+    function toggleBookmark(articleId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.bookmarks.indexOf(articleId);
+      if (idx === -1) {
+        state.bookmarks.push(articleId);
+        showToast('Saved to Briefs');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from Saved Briefs');
+      }
+      localStorage.setItem('tp_bookmarks', JSON.stringify(state.bookmarks));
+      updateSavedCount();
+      renderFeed();
+      if (state.activeArticleId === articleId) {
+        updateModalBookmarkButton(articleId);
+      }
+    }
+
+    function updateSavedCount() {
+      document.getElementById('saved-count').textContent = state.bookmarks.length;
+    }
+
+    // Render Category Navigation Pills (Classic Underlined Tabs)
+    function renderCategoryNav() {
+      const nav = document.getElementById('category-nav');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = !state.showSavedOnly && state.activeCategory === cat;
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="shrink-0 py-2.5 text-xs font-semibold border-b-2 transition-colors ${
+              isActive
+                ? 'border-blue-600 text-blue-700 dark:border-cyan-400 dark:text-cyan-400'
+                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.showSavedOnly = false;
+          state.activeCategory = btn.dataset.category;
+          renderCategoryNav();
+          updateSavedButtonStyle();
+          renderAll();
+        });
+      });
+    }
+
+    function updateSavedButtonStyle() {
+      const btn = document.getElementById('saved-filter-btn');
+      if (state.showSavedOnly) {
+        btn.classList.add('ring-2', 'ring-blue-500', 'dark:ring-cyan-400', 'bg-blue-50', 'dark:bg-navy-700');
+      } else {
+        btn.classList.remove('ring-2', 'ring-blue-500', 'dark:ring-cyan-400', 'bg-blue-50', 'dark:bg-navy-700');
+      }
+    }
+
+    // Render Hero Featured Section
+    function renderHero() {
+      const heroSection = document.getElementById('hero-section');
+      const featured = ARTICLES.find(a => a.featured);
+      const isFiltered = state.searchQuery.trim() !== '' || state.activeCategory !== 'All' || state.showSavedOnly;
+
+      if (!featured || isFiltered) {
+        heroSection.classList.add('hidden');
+        return;
+      }
+
+      heroSection.classList.remove('hidden');
+      const isSaved = state.bookmarks.includes(featured.id);
+
+      heroSection.innerHTML = `
+        <article
+          class="group cursor-pointer rounded-md overflow-hidden bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-colors grid grid-cols-1 lg:grid-cols-12"
+          onclick="openArticleModal('${featured.id}')"
+        >
+          <div class="lg:col-span-4 min-h-[140px]">
+            ${renderThumbnail(featured, 'h-full w-full')}
+          </div>
+          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+                <span class="px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider bg-rose-600 text-white rounded-sm">Lead Story</span>
+                ${getSeverityBadge(featured.severity)}
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                ${getCategoryBadge(featured.category)}
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                ${getSourceBadge(featured.sourceName)}
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mb-2 group-hover:text-blue-700 dark:group-hover:text-cyan-400 transition-colors">
+                ${featured.title}
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                ${featured.excerpt}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <span class="font-mono text-slate-500 dark:text-slate-400">${featured.timestamp}</span>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="toggleBookmark('${featured.id}', event)"
+                  class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
+                  title="${isSaved ? 'Remove bookmark' : 'Save brief'}"
+                >
+                  <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-blue-600 text-blue-600 dark:fill-cyan-400 dark:text-cyan-400' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                  <span>${isSaved ? 'Saved' : 'Save'}</span>
+                </button>
+                <span class="font-semibold text-blue-700 dark:text-cyan-400 group-hover:underline">
+                  Summary &amp; IOCs →
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Filter articles based on active state
+    function getFilteredArticles() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return ARTICLES.filter(article => {
+        if (state.showSavedOnly && !state.bookmarks.includes(article.id)) return false;
+        if (!state.showSavedOnly && state.activeCategory !== 'All' && article.category !== state.activeCategory) return false;
+        if (q) {
+          const haystack = [
+            article.title,
+            article.excerpt,
+            article.category,
+            article.severity,
+            article.cve,
+            article.sourceName,
+            ...article.iocs.map(i => i.value)
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        }
+        return true;
+      });
+    }
+
+    // Render Main Feed
+    function renderFeed() {
+      const feed = document.getElementById('articles-feed');
+      const emptyState = document.getElementById('empty-state');
+      const heading = document.getElementById('feed-heading');
+      const countBadge = document.getElementById('article-count-badge');
+      const filterStatus = document.getElementById('filter-status');
+      const filterStatusText = document.getElementById('filter-status-text');
+
+      const filtered = getFilteredArticles();
+      const isDefaultView = !state.showSavedOnly && state.activeCategory === 'All' && state.searchQuery.trim() === '';
+
+      // In default view, exclude featured card from feed to avoid duplication
+      const list = isDefaultView ? filtered.filter(a => !a.featured) : filtered;
+
+      if (state.showSavedOnly) {
+        heading.textContent = 'Saved Threat Briefs';
+      } else if (state.activeCategory !== 'All') {
+        heading.textContent = `${state.activeCategory} Intel`;
+      } else {
+        heading.textContent = 'Latest Threat Briefs';
+      }
+
+      countBadge.textContent = list.length;
+
+      if (!isDefaultView) {
+        filterStatus.classList.remove('hidden');
+        const parts = [];
+        if (state.showSavedOnly) parts.push('Saved Briefs');
+        if (!state.showSavedOnly && state.activeCategory !== 'All') parts.push(`Category: ${state.activeCategory}`);
+        if (state.searchQuery.trim()) parts.push(`Search: "${state.searchQuery.trim()}"`);
+        filterStatusText.textContent = `Active Filter — ${parts.join(' • ')} (${list.length} found)`;
+      } else {
+        filterStatus.classList.add('hidden');
+      }
+
+      if (list.length === 0) {
+        feed.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      feed.innerHTML = list.map(article => {
+        const isSaved = state.bookmarks.includes(article.id);
+        const leftBar = article.severity === 'Critical'
+          ? 'border-l-rose-600'
+          : article.severity === 'High'
+          ? 'border-l-amber-500'
+          : 'border-l-blue-500';
+        return `
+          <article
+            onclick="openArticleModal('${article.id}')"
+            class="group cursor-pointer rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 border-l-4 ${leftBar} hover:border-slate-300 dark:hover:border-slate-600 transition-colors p-4"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5 text-[11px]">
+                  ${getSeverityBadge(article.severity)}
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  ${getCategoryBadge(article.category)}
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  ${getSourceBadge(article.sourceName)}
+                  ${article.cve && article.cve !== 'N/A' ? `<span class="font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 text-[10px]">${article.cve}</span>` : ''}
+                </div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug mb-1 group-hover:text-blue-700 dark:group-hover:text-cyan-400 transition-colors">
+                  ${article.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                  ${article.excerpt}
+                </p>
+                <div class="flex items-center justify-between gap-2 mt-2.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span>${article.timestamp}</span>
+                  <span class="font-sans font-semibold text-blue-700 dark:text-cyan-400 group-hover:underline">Summary &amp; IOCs →</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="toggleBookmark('${article.id}', event)"
+                class="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors shrink-0"
+                title="${isSaved ? 'Remove bookmark' : 'Save brief'}"
+              >
+                <svg class="w-4 h-4 ${isSaved ? 'fill-blue-600 text-blue-600 dark:fill-cyan-400 dark:text-cyan-400' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Right Sidebar: Trending & Active CVE Watch
+    function renderSidebar() {
+      const trendingList = document.getElementById('trending-list');
+      const trending = ARTICLES.filter(a => a.trendingRank).sort((a, b) => a.trendingRank - b.trendingRank);
+
+      trendingList.innerHTML = trending.map((item, idx) => `
+        <li
+          onclick="openArticleModal('${item.id}')"
+          class="group cursor-pointer flex items-start gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/70 last:border-0 last:pb-0"
+        >
+          <span class="font-mono text-lg font-extrabold text-slate-300 dark:text-slate-700 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors leading-none mt-0.5">
+            0${idx + 1}
+          </span>
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-snug group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2">
+              ${item.title}
+            </h4>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[11px] font-mono text-slate-400">
+              <span class="font-sans font-semibold text-blue-600 dark:text-cyan-400">via ${item.sourceName}</span>
+              <span>•</span>
+              <span class="${item.severity === 'Critical' ? 'text-rose-500' : 'text-amber-500'} font-semibold">${item.severity}</span>
+            </div>
+          </div>
+        </li>
+      `).join('');
+
+      const cveList = document.getElementById('cve-watch-list');
+      cveList.innerHTML = ACTIVE_CVES.map(cve => {
+        const barWidth = `${(cve.cvss / 10) * 100}%`;
+        const barColor = cve.color === 'rose' ? 'bg-rose-500' : cve.color === 'amber' ? 'bg-amber-500' : 'bg-blue-500';
+        const scoreColor = cve.color === 'rose' ? 'text-rose-600 dark:text-rose-400' : cve.color === 'amber' ? 'text-amber-600 dark:text-amber-400' : 'text-blue-600 dark:text-blue-400';
+        const statusCls = cve.status === 'Active Exploit'
+          ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
+          : cve.status === 'Patch Available'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
+          : 'bg-slate-100 text-slate-600 dark:bg-navy-800 dark:text-slate-300';
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-xs font-bold text-slate-900 dark:text-white">${cve.id}</span>
+              <span class="font-mono text-xs font-bold ${scoreColor}">CVSS ${cve.cvss.toFixed(1)}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
+              <div class="h-full rounded-full ${barColor}" style="width: ${barWidth}"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400 truncate">${cve.product}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-md font-semibold ${statusCls}">${cve.status}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Open/Close Logic (Copyright-Compliant Summary + Outbound Link)
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find(a => a.id === articleId);
+      if (!article) return;
+
+      state.activeArticleId = articleId;
+      document.getElementById('modal-severity').innerHTML = getSeverityBadge(article.severity);
+      document.getElementById('modal-category').innerHTML = getCategoryBadge(article.category);
+      document.getElementById('modal-cve').textContent = article.cve && article.cve !== 'N/A' ? `• ${article.cve}` : '';
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-source-badge').innerHTML = getSourceBadge(article.sourceName);
+      document.getElementById('modal-timestamp').textContent = article.timestamp;
+      document.getElementById('modal-banner').innerHTML = renderThumbnail(article, 'h-full w-full');
+      document.getElementById('modal-excerpt').textContent = article.excerpt;
+
+      const originalBtn = document.getElementById('modal-read-original-btn');
+      originalBtn.href = article.sourceUrl;
+      document.getElementById('modal-read-original-text').textContent = `Read Full Story on ${article.sourceName}`;
+
+      document.getElementById('modal-affected').innerHTML = article.affected.map(item => `
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+      document.getElementById('modal-iocs').innerHTML = article.iocs.map(ioc => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-navy-800/50">
+          <td class="px-4 py-2.5 text-blue-600 dark:text-cyan-400 font-semibold whitespace-nowrap">${ioc.type}</td>
+          <td class="px-4 py-2.5 text-slate-800 dark:text-slate-200 break-all">${ioc.value}</td>
+          <td class="px-4 py-2.5 font-sans text-slate-500 dark:text-slate-400">${ioc.context}</td>
+          <td class="px-4 py-2.5 text-right whitespace-nowrap">
+            <button type="button" onclick="copyText('${ioc.value.replace(/'/g, "\\'")}', 'IOC copied')" class="px-2 py-1 rounded-md text-[11px] font-sans font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-navy-800 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-200 transition-colors">
+              Copy
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('modal-mitigations').innerHTML = article.mitigations.map(m => `<li>${m}</li>`).join('');
+
+      document.getElementById('copy-all-iocs').onclick = () => {
+        const text = article.iocs.map(i => `${i.type}: ${i.value} (${i.context})`).join('\n');
+        copyText(text, 'All IOCs copied');
+      };
+
+      updateModalBookmarkButton(articleId);
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalBookmarkButton(articleId) {
+      const btn = document.getElementById('modal-bookmark-btn');
+      const isSaved = state.bookmarks.includes(articleId);
+      btn.innerHTML = `
+        <svg class="w-4 h-4 ${isSaved ? 'fill-blue-600 text-blue-600 dark:fill-cyan-400 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span class="text-slate-700 dark:text-slate-200">${isSaved ? 'Saved' : 'Save'}</span>
+      `;
+      btn.onclick = (e) => toggleBookmark(articleId, e);
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      state.activeArticleId = null;
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'All';
+      state.searchQuery = '';
+      state.showSavedOnly = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-input-mobile').value = '';
+      renderCategoryNav();
+      updateSavedButtonStyle();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHero();
+      renderFeed();
+    }
+
+    // Initialize App
+    function init() {
+      // Theme Initialization (default light)
+      const savedTheme = localStorage.getItem('tp_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        localStorage.setItem('tp_theme', html.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Dismiss Ticker
+      document.getElementById('dismiss-ticker').addEventListener('click', () => {
+        document.getElementById('alert-ticker').classList.add('hidden');
+      });
+
+      // Brand logo resets view
+      document.getElementById('brand-logo').addEventListener('click', (e) => {
+        e.preventDefault();
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Synced Search Inputs
+      const desktopSearch = document.getElementById('search-input');
+      const mobileSearch = document.getElementById('search-input-mobile');
+      const handleSearch = (val) => {
+        state.searchQuery = val;
+        desktopSearch.value = val;
+        mobileSearch.value = val;
+        renderAll();
+      };
+      desktopSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+      mobileSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+
+      // Saved Briefs Filter Toggle
+      document.getElementById('saved-filter-btn').addEventListener('click', () => {
+        state.showSavedOnly = !state.showSavedOnly;
+        renderCategoryNav();
+        updateSavedButtonStyle();
+        renderAll();
+      });
+
+      // Clear Filter Buttons
+      document.getElementById('clear-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      // Modal close listeners
+      document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
+      document.getElementById('modal-backdrop').addEventListener('click', closeArticleModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.activeArticleId) closeArticleModal();
+      });
+
+      // Newsletter signup
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletter-email');
+        if (emailInput.value.trim()) {
+          document.getElementById('newsletter-success').classList.remove('hidden');
+          emailInput.value = '';
+          showToast('Subscribed to Daily Threat Brief');
+        }
+      });
+
+      updateSavedCount();
+      renderCategoryNav();
+      renderSidebar();
+      renderAll();
+
+      // Automatically load daily generated data.json if hosted alongside index.html
+      fetch('./data.json', { cache: 'no-store' })
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (!data) return;
+          if (Array.isArray(data.articles) && data.articles.length > 0) {
+            ARTICLES.length = 0;
+            ARTICLES.push(...data.articles);
+          }
+          if (Array.isArray(data.activeCves) && data.activeCves.length > 0) {
+            ACTIVE_CVES.length = 0;
+            ACTIVE_CVES.push(...data.activeCves);
+          }
+          renderSidebar();
+          renderAll();
+        })
+        .catch(() => {
+          // Silently fall back to built-in sample data when opened locally
+        });
+    }
+
+    init();
+  </script>
+</body>
+</html>
