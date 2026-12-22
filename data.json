@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 21, 2026 • 03:47 UTC",
+  "updatedAt": "Dec 22, 2026 • 05:20 UTC",
   "activeCves": [
     {
       "id": "CVE-2026-152070",
@@ -42,14 +42,14 @@
       "id": "live-1",
       "featured": true,
       "trendingRank": 1,
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
       "category": "Data Breaches",
       "severity": "High",
       "cve": "N/A",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "excerpt": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]",
-      "timestamp": "Sun, 20 Dec 2026 10:26:44 -0500",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "excerpt": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
+      "timestamp": "Mon, 21 Dec 2026 18:00:16 -0500",
       "affected": [
         "See original advisory at BleepingComputer"
       ],
@@ -62,14 +62,14 @@
       "id": "live-2",
       "featured": false,
       "trendingRank": 2,
-      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-      "category": "Threat Actors",
-      "severity": "High",
+      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "excerpt": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositor...",
-      "timestamp": "Sat, 19 Dec 2026 10:26:32 -0500",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "excerpt": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a virtual world for a group wedding. [...]",
+      "timestamp": "Mon, 21 Dec 2026 16:02:55 -0500",
       "affected": [
         "See original advisory at BleepingComputer"
       ],
@@ -82,14 +82,14 @@
       "id": "live-3",
       "featured": false,
       "trendingRank": 3,
-      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-      "category": "Data Breaches",
-      "severity": "High",
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-      "excerpt": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
-      "timestamp": "Sat, 19 Dec 2026 10:17:34 -0500",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+      "excerpt": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
+      "timestamp": "Mon, 21 Dec 2026 14:02:59 -0500",
       "affected": [
         "See original advisory at BleepingComputer"
       ],
@@ -102,14 +102,14 @@
       "id": "live-4",
       "featured": false,
       "trendingRank": 4,
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "category": "Data Breaches",
-      "severity": "High",
+      "title": "LastPass warns of new phishing attacks targeting master passwords",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "excerpt": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]",
-      "timestamp": "Fri, 18 Dec 2026 17:41:27 -0500",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+      "excerpt": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications. [...]",
+      "timestamp": "Mon, 21 Dec 2026 11:01:21 -0500",
       "affected": [
         "See original advisory at BleepingComputer"
       ],
@@ -122,14 +122,14 @@
       "id": "live-5",
       "featured": false,
       "trendingRank": 5,
-      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-      "category": "Vulnerabilities",
-      "severity": "High",
-      "cve": "N/A",
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "category": "Zero-Day",
+      "severity": "Critical",
+      "cve": "CVE-2026-145459",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-      "excerpt": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw'...",
-      "timestamp": "Sat, 19 Dec 2026 12:53:54 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "excerpt": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and cou...",
+      "timestamp": "Tue, 22 Dec 2026 08:09:40 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -142,14 +142,14 @@
       "id": "live-6",
       "featured": false,
       "trendingRank": null,
-      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
       "category": "Malware",
       "severity": "Medium",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-      "excerpt": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience...",
-      "timestamp": "Sat, 19 Dec 2026 12:27:04 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "excerpt": "Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026. The campaign is be...",
+      "timestamp": "Tue, 22 Dec 2026 07:58:11 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -162,14 +162,14 @@
       "id": "live-7",
       "featured": false,
       "trendingRank": null,
-      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-      "category": "Vulnerabilities",
-      "severity": "High",
+      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilit...",
-      "timestamp": "Sat, 19 Dec 2026 12:19:06 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "excerpt": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of \"unauthorized abuse\" of customer application secrets. \"As a precautionary measure, we have temporarily taken our platform offline w...",
+      "timestamp": "Tue, 22 Dec 2026 07:56:28 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -182,14 +182,14 @@
       "id": "live-8",
       "featured": false,
       "trendingRank": null,
-      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
       "category": "Malware",
       "severity": "Medium",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-      "excerpt": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicio...",
-      "timestamp": "Fri, 18 Dec 2026 23:15:31 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "excerpt": "Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the att...",
+      "timestamp": "Tue, 22 Dec 2026 00:23:31 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -200,6 +200,26 @@
     },
     {
       "id": "live-9",
+      "featured": false,
+      "trendingRank": null,
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "category": "Ransomware",
+      "severity": "Critical",
+      "cve": "N/A",
+      "sourceName": "Krebs on Security",
+      "sourceUrl": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "excerpt": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gan...",
+      "timestamp": "Mon, 21 Dec 2026 23:05:56 +0000",
+      "affected": [
+        "See original advisory at Krebs on Security"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on Krebs on Security."
+      ]
+    },
+    {
+      "id": "live-10",
       "featured": false,
       "trendingRank": null,
       "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
@@ -219,7 +239,7 @@
       ]
     },
     {
-      "id": "live-10",
+      "id": "live-11",
       "featured": false,
       "trendingRank": null,
       "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
@@ -239,7 +259,7 @@
       ]
     },
     {
-      "id": "live-11",
+      "id": "live-12",
       "featured": false,
       "trendingRank": null,
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
@@ -259,37 +279,17 @@
       ]
     },
     {
-      "id": "live-12",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "category": "Data Breaches",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "Krebs on Security",
-      "sourceUrl": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "excerpt": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic...",
-      "timestamp": "Wed, 02 Dec 2026 15:17:48 +0000",
-      "affected": [
-        "See original advisory at Krebs on Security"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on Krebs on Security."
-      ]
-    },
-    {
       "id": "live-13",
       "featured": false,
       "trendingRank": null,
-      "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
-      "category": "Malware",
-      "severity": "Medium",
+      "title": "1Password Breach Illustrates the Dangers of Fake Interviews",
+      "category": "Data Breaches",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "Dark Reading",
-      "sourceUrl": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
-      "excerpt": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
-      "timestamp": "Fri, 18 Dec 2026 21:36:22 GMT",
+      "sourceUrl": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews",
+      "excerpt": "A phony &quot;live coding challenge&quot; posed to a developer shows how attackers can jump from personal devices to the corporate network in just a few steps.",
+      "timestamp": "Mon, 21 Dec 2026 21:48:37 GMT",
       "affected": [
         "See original advisory at Dark Reading"
       ],
@@ -302,14 +302,14 @@
       "id": "live-14",
       "featured": false,
       "trendingRank": null,
-      "title": "How CISOs Are Compressing Post-Quantum Migration Plans",
-      "category": "Malware",
-      "severity": "Medium",
+      "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+      "category": "Threat Actors",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "Dark Reading",
-      "sourceUrl": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans",
-      "excerpt": "Recent warnings about cryptographic weaknesses have security leaders accelerating their post-quantum cryptography migration plans, but moving faster without breaking things is hard.",
-      "timestamp": "Fri, 18 Dec 2026 20:11:56 GMT",
+      "sourceUrl": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
+      "excerpt": "The threat actors behind AuroraEx, a cryptocurrency investment scam, have found new ways to steal funds from unsuspecting victims.",
+      "timestamp": "Mon, 21 Dec 2026 19:31:58 GMT",
       "affected": [
         "See original advisory at Dark Reading"
       ],
@@ -322,14 +322,14 @@
       "id": "live-15",
       "featured": false,
       "trendingRank": null,
-      "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
-      "category": "Vulnerabilities",
-      "severity": "High",
+      "title": "How SelectQuote Turned Compliance Into Better Access Control",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "Dark Reading",
-      "sourceUrl": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
-      "excerpt": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
-      "timestamp": "Fri, 18 Dec 2026 18:38:26 GMT",
+      "sourceUrl": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
+      "excerpt": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
+      "timestamp": "Mon, 21 Dec 2026 15:27:39 GMT",
       "affected": [
         "See original advisory at Dark Reading"
       ],
@@ -342,14 +342,14 @@
       "id": "live-16",
       "featured": false,
       "trendingRank": null,
-      "title": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk",
+      "title": "America's Cybersecurity Wake-Up Call",
       "category": "Malware",
       "severity": "Medium",
       "cve": "N/A",
       "sourceName": "Dark Reading",
-      "sourceUrl": "https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk",
-      "excerpt": "If your team can't report time to ownership, you need to build that metric.",
-      "timestamp": "Fri, 18 Dec 2026 15:00:00 GMT",
+      "sourceUrl": "https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call",
+      "excerpt": "How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk.",
+      "timestamp": "Mon, 21 Dec 2026 14:00:24 GMT",
       "affected": [
         "See original advisory at Dark Reading"
       ],
@@ -360,6 +360,46 @@
     },
     {
       "id": "live-17",
+      "featured": false,
+      "trendingRank": null,
+      "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "SANS ISC",
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33646",
+      "excerpt": "Read the latest security report from SANS ISC.",
+      "timestamp": "Tue, 22 Dec 2026 02:00:02 GMT",
+      "affected": [
+        "See original advisory at SANS ISC"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on SANS ISC."
+      ]
+    },
+    {
+      "id": "live-18",
+      "featured": false,
+      "trendingRank": null,
+      "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations &#x5b;Guest Diary&#x5d;, (Mon, Dec 21st)",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "SANS ISC",
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33644",
+      "excerpt": "&#x5b;This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program&#x5d;&#xd;",
+      "timestamp": "Mon, 21 Dec 2026 12:07:47 GMT",
+      "affected": [
+        "See original advisory at SANS ISC"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on SANS ISC."
+      ]
+    },
+    {
+      "id": "live-19",
       "featured": false,
       "trendingRank": null,
       "title": "ISC Stormcast For Monday, December 21st, 2026 https://isc.sans.edu/podcastdetail/10226, (Mon, Dec 21st)",
@@ -379,7 +419,7 @@
       ]
     },
     {
-      "id": "live-18",
+      "id": "live-20",
       "featured": false,
       "trendingRank": null,
       "title": "ISC Stormcast For Friday, December 18th, 2026 https://isc.sans.edu/podcastdetail/10224, (Fri, Dec 18th)",
@@ -390,46 +430,6 @@
       "sourceUrl": "https://isc.sans.edu/diary/rss/33640",
       "excerpt": "Read the latest security report from SANS ISC.",
       "timestamp": "Fri, 18 Dec 2026 03:05:10 GMT",
-      "affected": [
-        "See original advisory at SANS ISC"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on SANS ISC."
-      ]
-    },
-    {
-      "id": "live-19",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th)",
-      "category": "Vulnerabilities",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "SANS ISC",
-      "sourceUrl": "https://isc.sans.edu/diary/rss/33636",
-      "excerpt": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat ...",
-      "timestamp": "Fri, 18 Dec 2026 01:04:20 GMT",
-      "affected": [
-        "See original advisory at SANS ISC"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on SANS ISC."
-      ]
-    },
-    {
-      "id": "live-20",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Probing for AI Tooling: MCP Scans and AI-Named SSH Logins &#x5b;Guest Diary&#x5d;, (Thu, Dec 17th)",
-      "category": "Malware",
-      "severity": "Medium",
-      "cve": "N/A",
-      "sourceName": "SANS ISC",
-      "sourceUrl": "https://isc.sans.edu/diary/rss/33596",
-      "excerpt": "&#x5b;This is a Guest Diary by Mishal Thomas, an ISC intern as part of the SANS.edu BACS program&#x5d;&#xd;",
-      "timestamp": "Thu, 17 Dec 2026 11:41:08 GMT",
       "affected": [
         "See original advisory at SANS ISC"
       ],
