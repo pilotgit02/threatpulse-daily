@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 25, 2026 • 04:26 UTC",
+  "updatedAt": "Dec 26, 2026 • 04:24 UTC",
   "activeCves": [
     {
       "id": "CVE-2026-156442",
@@ -42,6 +42,26 @@
       "id": "live-1",
       "featured": true,
       "trendingRank": 1,
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "category": "Threat Actors",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
+      "timestamp": "Fri, 25 Dec 2026 10:21:32 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-2",
+      "featured": false,
+      "trendingRank": 2,
       "title": "Singapore healthcare data breach impacts 1.1 million people",
       "category": "Data Breaches",
       "severity": "High",
@@ -59,9 +79,9 @@
       ]
     },
     {
-      "id": "live-2",
+      "id": "live-3",
       "featured": false,
-      "trendingRank": 2,
+      "trendingRank": 3,
       "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
       "category": "Data Breaches",
       "severity": "High",
@@ -79,9 +99,9 @@
       ]
     },
     {
-      "id": "live-3",
+      "id": "live-4",
       "featured": false,
-      "trendingRank": 3,
+      "trendingRank": 4,
       "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
       "category": "Zero-Day",
       "severity": "Critical",
@@ -99,37 +119,17 @@
       ]
     },
     {
-      "id": "live-4",
-      "featured": false,
-      "trendingRank": 4,
-      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-      "category": "Vulnerabilities",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "excerpt": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]",
-      "timestamp": "Thu, 24 Dec 2026 05:50:25 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
       "id": "live-5",
       "featured": false,
       "trendingRank": 5,
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "category": "Zero-Day",
-      "severity": "Critical",
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "excerpt": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-...",
-      "timestamp": "Thu, 24 Dec 2026 21:32:30 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "excerpt": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operat...",
+      "timestamp": "Sat, 26 Dec 2026 03:40:54 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -142,14 +142,14 @@
       "id": "live-6",
       "featured": false,
       "trendingRank": null,
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "category": "Malware",
-      "severity": "Medium",
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "category": "Threat Actors",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "excerpt": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio...",
-      "timestamp": "Thu, 24 Dec 2026 19:39:37 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "excerpt": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69....",
+      "timestamp": "Fri, 25 Dec 2026 23:58:52 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -162,14 +162,14 @@
       "id": "live-7",
       "featured": false,
       "trendingRank": null,
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-      "category": "Malware",
-      "severity": "Medium",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "category": "Vulnerabilities",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-      "excerpt": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For sever...",
-      "timestamp": "Thu, 24 Dec 2026 19:36:20 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "excerpt": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no ...",
+      "timestamp": "Fri, 25 Dec 2026 22:49:21 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -182,14 +182,14 @@
       "id": "live-8",
       "featured": false,
       "trendingRank": null,
-      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
-      "category": "Malware",
-      "severity": "Medium",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "category": "Vulnerabilities",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-      "excerpt": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involve...",
-      "timestamp": "Thu, 24 Dec 2026 14:54:19 +0530",
+      "sourceUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its m...",
+      "timestamp": "Fri, 25 Dec 2026 21:23:47 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -362,6 +362,26 @@
       "id": "live-17",
       "featured": false,
       "trendingRank": null,
+      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "SANS ISC",
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33654",
+      "excerpt": "Wireshark has a new, nifty feature: distribution statistics.&#xd;",
+      "timestamp": "Fri, 25 Dec 2026 10:15:10 GMT",
+      "affected": [
+        "See original advisory at SANS ISC"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on SANS ISC."
+      ]
+    },
+    {
+      "id": "live-18",
+      "featured": false,
+      "trendingRank": null,
       "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
       "category": "Threat Actors",
       "severity": "High",
@@ -379,7 +399,7 @@
       ]
     },
     {
-      "id": "live-18",
+      "id": "live-19",
       "featured": false,
       "trendingRank": null,
       "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
@@ -399,7 +419,7 @@
       ]
     },
     {
-      "id": "live-19",
+      "id": "live-20",
       "featured": false,
       "trendingRank": null,
       "title": "1.1.1.1 Leaves Belgium: What About Your IoT Devices&#x3f;, (Tue, Dec 22nd)",
@@ -410,26 +430,6 @@
       "sourceUrl": "https://isc.sans.edu/diary/rss/33648",
       "excerpt": "Being based in Belgium, I&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;m directly affected by the latest \"belgian joke\": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&#x27s public resolver (1.1.1.1) will stop givi...",
       "timestamp": "Tue, 22 Dec 2026 06:48:16 GMT",
-      "affected": [
-        "See original advisory at SANS ISC"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on SANS ISC."
-      ]
-    },
-    {
-      "id": "live-20",
-      "featured": false,
-      "trendingRank": null,
-      "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
-      "category": "Malware",
-      "severity": "Medium",
-      "cve": "N/A",
-      "sourceName": "SANS ISC",
-      "sourceUrl": "https://isc.sans.edu/diary/rss/33646",
-      "excerpt": "Read the latest security report from SANS ISC.",
-      "timestamp": "Tue, 22 Dec 2026 02:00:02 GMT",
       "affected": [
         "See original advisory at SANS ISC"
       ],
