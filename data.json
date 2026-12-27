@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 26, 2026 • 04:24 UTC",
+  "updatedAt": "Dec 27, 2026 • 04:01 UTC",
   "activeCves": [
     {
       "id": "CVE-2026-156442",
@@ -42,6 +42,66 @@
       "id": "live-1",
       "featured": true,
       "trendingRank": 1,
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "excerpt": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
+      "timestamp": "Sat, 26 Dec 2026 11:49:38 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-2",
+      "featured": false,
+      "trendingRank": 2,
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "category": "Vulnerabilities",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "excerpt": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
+      "timestamp": "Sat, 26 Dec 2026 10:32:34 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-3",
+      "featured": false,
+      "trendingRank": 3,
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "excerpt": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]",
+      "timestamp": "Sat, 26 Dec 2026 09:31:40 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-4",
+      "featured": false,
+      "trendingRank": 4,
       "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
       "category": "Threat Actors",
       "severity": "High",
@@ -59,69 +119,49 @@
       ]
     },
     {
-      "id": "live-2",
-      "featured": false,
-      "trendingRank": 2,
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "category": "Data Breaches",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "excerpt": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
-      "timestamp": "Thu, 24 Dec 2026 15:35:45 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
-      "id": "live-3",
-      "featured": false,
-      "trendingRank": 3,
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "category": "Data Breaches",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "excerpt": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
-      "timestamp": "Thu, 24 Dec 2026 09:00:43 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
-      "id": "live-4",
-      "featured": false,
-      "trendingRank": 4,
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "category": "Zero-Day",
-      "severity": "Critical",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "excerpt": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
-      "timestamp": "Thu, 24 Dec 2026 08:02:50 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
       "id": "live-5",
       "featured": false,
       "trendingRank": 5,
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "category": "Data Breaches",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on Dec...",
+      "timestamp": "Sat, 26 Dec 2026 14:17:44 +0530",
+      "affected": [
+        "See original advisory at The Hacker News"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on The Hacker News."
+      ]
+    },
+    {
+      "id": "live-6",
+      "featured": false,
+      "trendingRank": null,
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "category": "Threat Actors",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer ...",
+      "timestamp": "Sat, 26 Dec 2026 12:16:11 +0530",
+      "affected": [
+        "See original advisory at The Hacker News"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on The Hacker News."
+      ]
+    },
+    {
+      "id": "live-7",
+      "featured": false,
+      "trendingRank": null,
       "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
       "category": "Malware",
       "severity": "Medium",
@@ -139,7 +179,7 @@
       ]
     },
     {
-      "id": "live-6",
+      "id": "live-8",
       "featured": false,
       "trendingRank": null,
       "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
@@ -150,46 +190,6 @@
       "sourceUrl": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
       "excerpt": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69....",
       "timestamp": "Fri, 25 Dec 2026 23:58:52 +0530",
-      "affected": [
-        "See original advisory at The Hacker News"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on The Hacker News."
-      ]
-    },
-    {
-      "id": "live-7",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "category": "Vulnerabilities",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "excerpt": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no ...",
-      "timestamp": "Fri, 25 Dec 2026 22:49:21 +0530",
-      "affected": [
-        "See original advisory at The Hacker News"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on The Hacker News."
-      ]
-    },
-    {
-      "id": "live-8",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-      "category": "Vulnerabilities",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-      "excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its m...",
-      "timestamp": "Fri, 25 Dec 2026 21:23:47 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
