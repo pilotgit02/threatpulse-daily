@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 27, 2026 • 04:01 UTC",
+  "updatedAt": "Dec 28, 2026 • 04:32 UTC",
   "activeCves": [
     {
       "id": "CVE-2026-156442",
@@ -42,6 +42,46 @@
       "id": "live-1",
       "featured": true,
       "trendingRank": 1,
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "category": "Data Breaches",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "excerpt": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "timestamp": "Sun, 27 Dec 2026 11:40:59 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-2",
+      "featured": false,
+      "trendingRank": 2,
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "category": "Data Breaches",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "excerpt": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "timestamp": "Sun, 27 Dec 2026 10:37:46 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-3",
+      "featured": false,
+      "trendingRank": 3,
       "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
       "category": "Malware",
       "severity": "Medium",
@@ -59,9 +99,9 @@
       ]
     },
     {
-      "id": "live-2",
+      "id": "live-4",
       "featured": false,
-      "trendingRank": 2,
+      "trendingRank": 4,
       "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
       "category": "Vulnerabilities",
       "severity": "High",
@@ -79,49 +119,29 @@
       ]
     },
     {
-      "id": "live-3",
-      "featured": false,
-      "trendingRank": 3,
-      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-      "category": "Malware",
-      "severity": "Medium",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-      "excerpt": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]",
-      "timestamp": "Sat, 26 Dec 2026 09:31:40 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
-      "id": "live-4",
-      "featured": false,
-      "trendingRank": 4,
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "category": "Threat Actors",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
-      "timestamp": "Fri, 25 Dec 2026 10:21:32 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
       "id": "live-5",
       "featured": false,
       "trendingRank": 5,
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "category": "Vulnerabilities",
+      "severity": "High",
+      "cve": "N/A",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "excerpt": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which l...",
+      "timestamp": "Mon, 28 Dec 2026 08:34:29 +0530",
+      "affected": [
+        "See original advisory at The Hacker News"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on The Hacker News."
+      ]
+    },
+    {
+      "id": "live-6",
+      "featured": false,
+      "trendingRank": null,
       "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
       "category": "Data Breaches",
       "severity": "High",
@@ -139,7 +159,7 @@
       ]
     },
     {
-      "id": "live-6",
+      "id": "live-7",
       "featured": false,
       "trendingRank": null,
       "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
@@ -159,7 +179,7 @@
       ]
     },
     {
-      "id": "live-7",
+      "id": "live-8",
       "featured": false,
       "trendingRank": null,
       "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
@@ -170,26 +190,6 @@
       "sourceUrl": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
       "excerpt": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operat...",
       "timestamp": "Sat, 26 Dec 2026 03:40:54 +0530",
-      "affected": [
-        "See original advisory at The Hacker News"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on The Hacker News."
-      ]
-    },
-    {
-      "id": "live-8",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
-      "category": "Threat Actors",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-      "excerpt": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69....",
-      "timestamp": "Fri, 25 Dec 2026 23:58:52 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -362,6 +362,26 @@
       "id": "live-17",
       "featured": false,
       "trendingRank": null,
+      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "SANS ISC",
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33656",
+      "excerpt": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.&#xd;",
+      "timestamp": "Sun, 27 Dec 2026 09:37:43 GMT",
+      "affected": [
+        "See original advisory at SANS ISC"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on SANS ISC."
+      ]
+    },
+    {
+      "id": "live-18",
+      "featured": false,
+      "trendingRank": null,
       "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
       "category": "Malware",
       "severity": "Medium",
@@ -379,7 +399,7 @@
       ]
     },
     {
-      "id": "live-18",
+      "id": "live-19",
       "featured": false,
       "trendingRank": null,
       "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
@@ -399,7 +419,7 @@
       ]
     },
     {
-      "id": "live-19",
+      "id": "live-20",
       "featured": false,
       "trendingRank": null,
       "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
@@ -410,26 +430,6 @@
       "sourceUrl": "https://isc.sans.edu/diary/rss/33652",
       "excerpt": "Read the latest security report from SANS ISC.",
       "timestamp": "Wed, 23 Dec 2026 02:00:02 GMT",
-      "affected": [
-        "See original advisory at SANS ISC"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on SANS ISC."
-      ]
-    },
-    {
-      "id": "live-20",
-      "featured": false,
-      "trendingRank": null,
-      "title": "1.1.1.1 Leaves Belgium: What About Your IoT Devices&#x3f;, (Tue, Dec 22nd)",
-      "category": "Malware",
-      "severity": "Medium",
-      "cve": "N/A",
-      "sourceName": "SANS ISC",
-      "sourceUrl": "https://isc.sans.edu/diary/rss/33648",
-      "excerpt": "Being based in Belgium, I&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;m directly affected by the latest \"belgian joke\": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&#x27s public resolver (1.1.1.1) will stop givi...",
-      "timestamp": "Tue, 22 Dec 2026 06:48:16 GMT",
       "affected": [
         "See original advisory at SANS ISC"
       ],
