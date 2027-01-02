@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Jan 01, 2027 • 05:08 UTC",
+  "updatedAt": "Jan 02, 2027 • 04:40 UTC",
   "activeCves": [
     {
       "id": "CVE-2026-160777",
@@ -42,6 +42,26 @@
       "id": "live-1",
       "featured": true,
       "trendingRank": 1,
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "excerpt": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]",
+      "timestamp": "Fri, 01 Jan 2027 08:31:39 -0500",
+      "affected": [
+        "See original advisory at BleepingComputer"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on BleepingComputer."
+      ]
+    },
+    {
+      "id": "live-2",
+      "featured": false,
+      "trendingRank": 2,
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
       "category": "Malware",
       "severity": "Medium",
@@ -59,9 +79,9 @@
       ]
     },
     {
-      "id": "live-2",
+      "id": "live-3",
       "featured": false,
-      "trendingRank": 2,
+      "trendingRank": 3,
       "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
       "category": "Data Breaches",
       "severity": "High",
@@ -79,9 +99,9 @@
       ]
     },
     {
-      "id": "live-3",
+      "id": "live-4",
       "featured": false,
-      "trendingRank": 3,
+      "trendingRank": 4,
       "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
       "category": "Ransomware",
       "severity": "Critical",
@@ -99,37 +119,17 @@
       ]
     },
     {
-      "id": "live-4",
-      "featured": false,
-      "trendingRank": 4,
-      "title": "Zoho confirms data breach after hackers compromise employee accounts",
-      "category": "Data Breaches",
-      "severity": "High",
-      "cve": "N/A",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
-      "excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
-      "timestamp": "Thu, 31 Dec 2026 09:45:30 -0500",
-      "affected": [
-        "See original advisory at BleepingComputer"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on BleepingComputer."
-      ]
-    },
-    {
       "id": "live-5",
       "featured": false,
       "trendingRank": 5,
-      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-      "category": "Ransomware",
-      "severity": "Critical",
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "category": "Threat Actors",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
-      "excerpt": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make di...",
-      "timestamp": "Fri, 01 Jan 2027 07:33:26 +0530",
+      "sourceUrl": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "excerpt": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed ...",
+      "timestamp": "Sat, 02 Jan 2027 07:22:58 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -142,14 +142,14 @@
       "id": "live-6",
       "featured": false,
       "trendingRank": null,
-      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-      "category": "Zero-Day",
-      "severity": "Critical",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "category": "Vulnerabilities",
+      "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the inciden...",
-      "timestamp": "Thu, 31 Dec 2026 20:47:26 +0530",
+      "sourceUrl": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "excerpt": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. A...",
+      "timestamp": "Fri, 01 Jan 2027 17:00:00 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -162,14 +162,14 @@
       "id": "live-7",
       "featured": false,
       "trendingRank": null,
-      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
       "category": "Vulnerabilities",
       "severity": "High",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
-      "excerpt": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that co...",
-      "timestamp": "Thu, 31 Dec 2026 17:24:01 +0530",
+      "sourceUrl": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted ...",
+      "timestamp": "Fri, 01 Jan 2027 16:50:28 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -182,14 +182,14 @@
       "id": "live-8",
       "featured": false,
       "trendingRank": null,
-      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
-      "category": "Data Breaches",
-      "severity": "High",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "category": "Malware",
+      "severity": "Medium",
       "cve": "N/A",
       "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-      "excerpt": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reute...",
-      "timestamp": "Thu, 31 Dec 2026 14:21:31 +0530",
+      "sourceUrl": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently d...",
+      "timestamp": "Fri, 01 Jan 2027 16:02:44 +0530",
       "affected": [
         "See original advisory at The Hacker News"
       ],
@@ -362,6 +362,26 @@
       "id": "live-17",
       "featured": false,
       "trendingRank": null,
+      "title": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)",
+      "category": "Malware",
+      "severity": "Medium",
+      "cve": "N/A",
+      "sourceName": "SANS ISC",
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33666",
+      "excerpt": "Introduction&#xd;",
+      "timestamp": "Fri, 01 Jan 2027 13:20:57 GMT",
+      "affected": [
+        "See original advisory at SANS ISC"
+      ],
+      "iocs": [],
+      "mitigations": [
+        "Review the full technical details and patch guidance on SANS ISC."
+      ]
+    },
+    {
+      "id": "live-18",
+      "featured": false,
+      "trendingRank": null,
       "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
       "category": "Malware",
       "severity": "Medium",
@@ -379,7 +399,7 @@
       ]
     },
     {
-      "id": "live-18",
+      "id": "live-19",
       "featured": false,
       "trendingRank": null,
       "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
@@ -399,7 +419,7 @@
       ]
     },
     {
-      "id": "live-19",
+      "id": "live-20",
       "featured": false,
       "trendingRank": null,
       "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
@@ -410,26 +430,6 @@
       "sourceUrl": "https://isc.sans.edu/diary/rss/33660",
       "excerpt": "Read the latest security report from SANS ISC.",
       "timestamp": "Tue, 29 Dec 2026 15:39:31 GMT",
-      "affected": [
-        "See original advisory at SANS ISC"
-      ],
-      "iocs": [],
-      "mitigations": [
-        "Review the full technical details and patch guidance on SANS ISC."
-      ]
-    },
-    {
-      "id": "live-20",
-      "featured": false,
-      "trendingRank": null,
-      "title": "Scan or Attack&#x3f; 51 ToolShell Requests Hit My Honeypot &#x5b;Guest Diary&#x5d;, (Tue, Dec 29th)",
-      "category": "Malware",
-      "severity": "Medium",
-      "cve": "N/A",
-      "sourceName": "SANS ISC",
-      "sourceUrl": "https://isc.sans.edu/diary/rss/33658",
-      "excerpt": "&#x5b;This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program&#x5d;&#xd;",
-      "timestamp": "Tue, 29 Dec 2026 11:22:43 GMT",
       "affected": [
         "See original advisory at SANS ISC"
       ],
